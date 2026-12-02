@@ -1,151 +1,274 @@
-# NSC Balance Aware Architecture Ranking — Milestone Code
+# Adjacent-Layer Balance-Aware Neural Spectral Capacity
 
-CS5491 project milestone · Anqi Xiang, Ruixi Wang and Hanyi Jiang.
+CS5491 course project — Anqi Xiang, Ruixi Wang and Hanyi Jiang.
 
-This repository reproduces the preliminary experiments in our milestone report,
-**Adjacent Layer Balance Aware Neural Spectral Capacity for Transformer Architecture
-Ranking**. It is a development-stage submission, not the final project evaluation.
+This Python repository reproduces the main study of architecture-only Transformer ranking and resource-constrained selection. The primary method is the permutation-referenced **excess adjacent-layer penalty at lambda=0.5**. It uses architecture specifications only: no model weights, data batches, gradients or model training.
 
-## Current progress
-
-We implemented an adjacent-layer mismatch penalty for architecture-only Neural
-Spectral Capacity (NSC), with a global CV-squared ablation. Its initial development
-results contained three pairwise corrections and three harmful changes. A second
-experiment subtracts the exact expected mismatch under random permutations of the
-same layer capacities. It gives four corrections and one harmful change, a small
-net improvement. Global imbalance and positional baselines remain competitive.
-
-The repository contains both methods, controlled tests, development evaluation,
-ablations and the compact result tables used in the draft. The scorers use no
-weights, examples, gradients, architecture IDs or label lookups. Development labels
-are used only for coefficient selection and evaluation. Final outcomes are absent.
+The small development improvement does **not** generalize to the frozen final panel. All prespecified controls and unfavorable results are retained.
 
 ## Structure
 
 ```text
-README.md              Milestone scope, setup, commands and expected results
-requirements.txt       Standard-library environment declaration
-reproduce.py           Reproduce the draft's preliminary results
-course_starter/        Unchanged course code and permitted development data
-src/                   Adjacent and permutation-referenced scoring methods
-scripts/               Evaluation, diagnostics and summary export
-tests/                 14 adjacent/global tests and 9 excess-penalty tests
-protocols/             Fixed grids, selection rules and diagnostic conventions
-results/               Five summary tables and one supplementary result object
+student_score.py          Primary score(config) and ablation(config)
+reproduce.py              One command for tests, development and saved-final replay
+requirements.txt          Standard-library core environment
+requirements-plots.txt    Locked optional report-figure environment
+src/                      Adjacent/global and excess-capacity scoring
+experiments/              Evaluation, calibration, selection and integrity checks
+tests/                    39 method/evaluator tests + 2 source-integrity checks
+course_starter/           Unchanged course code and permitted development archive
+protocols/                Historical development protocol and frozen final protocol
+results/development/      Compact development reference tables
+results/final/            Frozen predictions, saved outcomes and final reference metrics
+results/report_tables/    Compact CSV exports of report Tables 1-6
+results/figures/          Three high-resolution report figures
+provenance/               Freeze evidence and package checksums
 ```
 
-Start with `src/adjacent_score.py` and `src/excess_score.py` for the methods.
-`scripts/run_adjacent.py` and `scripts/run_excess.py` implement the experiments.
-`results/README.md` maps the included summaries to the report.
+All executable source files are ordinary `.py` files. Core evaluation needs no notebook, GPU, API key or network access. Report plotting requires the separately locked plotting environment, installed once. Modules and functions document their purpose; complex functions also describe inputs, outputs and edge cases. Inline comments explain only essential numerical and data-isolation decisions. The original course files and historical freeze archive are preserved verbatim for provenance.
 
-## Environment
+The exploratory FFN, direction and local-normalization methods are not part of this main-study package. Their original local records remain outside this folder.
 
-Tested with Python 3.12.3 on Windows 11; the code requires Python 3.9+ and only the
-standard library. No GPU, API key, model download, network access or training is needed.
+## Method
 
-An optional environment can be created from the repository root:
+Let Psi_l be the original course NSC capacity of layer l, S0 their sum, and mu their mean.
 
-```text
+- D_adj: mean squared adjacent capacity difference normalized by mu.
+- CV2: population variance normalized by mu squared.
+- Random-permutation reference: 2L/(L-1) * CV2.
+- D_excess: max(0, D_adj - reference).
+- Primary score: S0 / (1 + 0.5 * D_excess).
+
+Excess is exactly zero for one or two layers; all-zero capacities are safe; lambda zero recovers original NSC. The permutation expectation is an exact identity, while penalizing its positive excess is an experimental heuristic.
+
+The provided `ablation(config)` removes the permutation reference at the same lambda=0.5. Separate comparisons include adjacent lambda=0.1, global CV2 lambda=1, original NSC, the provided positional example, archived total parameter count, reference FLOPs and uniform random selection. Matched-strength and sparse-global controls are retained.
+
+The original archive schema, including memory, adaptive embeddings and `pre_lnorm=false`, is preserved. The scoring approximation omits embeddings, normalization, biases and vocabulary output terms. Reference FLOPs use the starter's fixed 384-key convention and are not measured latency or total model FLOPs. Parameter budgets use archived total counts; overlapping components are not summed.
+
+## Environment and data preparation
+
+Recommended and tested: **Python 3.12.3 on Windows**. The core uses only the
+standard library and supports Python 3.9+. The locked optional plotting
+environment requires Python 3.11+; Python 3.12.3 is recommended for the full workflow.
+
+Small specifications, resources, split IDs and development labels are included in
+`course_starter/data/`. The completed final evaluation's saved record is included
+separately in `results/final/`. No data download or preprocessing is required.
+**Training is not applicable:** these are specification-only heuristic scores.
+No API keys or other credentials are needed.
+
+Windows PowerShell, from this repository root:
+
+```powershell
 python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -B reproduce.py --output outputs/core_run
 ```
 
-Activate `.venv\Scripts\Activate.ps1` on Windows PowerShell, or
-`source .venv/bin/activate` on Linux/macOS. Then:
+To reproduce report figures as well, install the separately pinned dependencies:
 
-```text
-python -m pip install -r requirements.txt
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-plots.txt
+.\.venv\Scripts\python.exe -B reproduce.py --with-plots --output outputs/report_run
 ```
 
-The requirements file intentionally has no third-party packages.
+Linux/macOS equivalent:
 
-## Reproduce the preliminary results
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install -r requirements-plots.txt
+.venv/bin/python -B reproduce.py --with-plots --output outputs/report_run
+```
 
-Run from the repository root:
+No `.ipynb` notebook is required. All executable sources are `.py` files.
 
-```text
+The later commands use `python` as shorthand for the selected environment's Python.
+Use the same interpreter for dependency installation and execution. Inputs are
+resolved relative to the repository, so execution does not depend on the working
+directory. Every explicit output directory must be new or empty.
+
+## Reproduce all main results
+
+```powershell
 python -B reproduce.py
 ```
 
-Expected final message: `PASS: milestone-development`.
-The command runs both experiments, their controls and official-evaluator checks;
-computes ranking changes, budget selection and development stability; and compares
-all six compact summaries with the included results. Outputs go to a new
-`outputs/run-TIMESTAMP/` directory:
+Expected final message: `PASS: final-code all`. The command:
+1. Verifies package checksums and runs 39 method/evaluator tests, 2 source-integrity checks and safe starter checks.
+2. Reproduces the fixed development grid, matched-strength controls, 30 predefined repeated splits, size control and budget experiments.
+3. Reconstructs every frozen final score from architecture specifications and fixed coefficients, then recomputes metrics using the saved outcome record.
+4. Writes combined result tables. With `--with-plots`, also recreates all three report figures.
 
-- `summary/`: the six reproduced summaries and readable `milestone_tables.md`.
-- `results/`: detailed scores, synthetic controls, fold records and selection trials.
-- `validation.json` and step logs: execution status and measured runtime.
-
-Detailed per-trial and full-pair exports are generated when needed rather than
-included in this milestone upload. Source code and included summaries are unchanged.
-To choose a new empty output directory:
+Outputs go to a new `outputs/run-TIMESTAMP/` folder. Existing sources and reference results are never overwritten.
 
 ```text
+outputs/run-TIMESTAMP/
+  development/           Regenerated development results and detailed selection traces
+  final/                 Replayed final metrics and the primary changed-pair case
+  summary/ranking.csv    All 26 development/final ranking rows
+  summary/budget_selection.csv
+                         All 224 full-panel selection rows, including random
+  summary/tables.md      Readable main comparisons
+  summary/report_tables/  Tables 1-6 as CSV, including the same-lambda ablation
+  figures/               Figures 1-2 as PNG, PDF, SVG
+  figures/diagnostics/    Figure 3, no grid, 6480 x 2400 PNG at 600 dpi, PDF, SVG
+  *.log                  Step logs
+  validation.json        Status, Python version and measured runtime
+```
+
+The 2026-12-02 full run with all three plots took 25.71 seconds on the tested Windows machine (Python 3.12.3); runtimes vary by hardware and cache state. The revised workflow records measured stage times in `validation.json`; typical estimates are shown below and vary by machine. Dependency installation time is separate. Training is unnecessary. Detailed per-pair and selected-set traces are generated on demand instead of inflating the included reference data.
+
+To choose another new empty output directory:
+
+```powershell
 python -B reproduce.py --output outputs/my_run
 ```
 
-To run only the 23 controlled tests and course sanity checks:
+Individual stages:
 
-```text
-python -B reproduce.py --check-only
+```powershell
+python -B reproduce.py --stage check
+python -B reproduce.py --stage development
+python -B reproduce.py --stage final
+python -B reproduce.py --stage plots --output outputs/figures_only
 ```
 
-Measured complete milestone run: 13.43 seconds on an Intel Core i7-1185G7, Windows 11 and Python 3.12.3. The generated metrics record
-hardware and timings. Shared MP caches make scoring times unsuitable for fair
-cold-start comparisons. No separate data-preparation, training or plotting step
-is required: the small development archive is included and the draft uses tables.
+`--stage final` means **saved-result replay**, not a new final evaluation. There is no option to supply or read the original `final_labels.json`.
 
-## Evaluation and initial findings
+To use the main interface directly with the course evaluator on development:
 
-The initial method uses `S0/(1+lambda*D_adj)`. The refined method uses
-`S0/(1+lambda*max(0,D_adj-2L/(L-1)*CV^2))`, with zero excess for one or two layers
-and all-zero capacities. Lambda zero recovers original NSC exactly. The random-order
-expectation is exact; its use as a performance penalty is a heuristic.
+```powershell
+python -B course_starter/evaluate.py --split development --student student_score.py --output outputs/interface_development.json
+```
 
-Each penalty uses the grid `{0,0.1,0.25,0.5,1,2}`, maximizing development Spearman
-against negative validation perplexity, preferring the smaller coefficient on exact
-ties. Selected coefficients are 0.1 (adjacent), 0.5 (excess) and 1 (tuned global).
-The fixed protocol files retain the selection rules and exploratory-analysis context.
+Create `outputs/` first if running only that direct command. The unified command creates its output directories automatically. Numerical evaluation itself does not depend on plotting libraries.
 
-| Method | Spearman rho | Kendall tau-b | Size-controlled tau-b |
-|---|---:|---:|---:|
-| Original NSC | 0.969745 | 0.861414 | 0.622222 |
-| Adjacent penalty | 0.969877 | 0.861414 | 0.611111 |
-| Excess penalty | 0.969925 | 0.862626 | 0.622222 |
-| Tuned global | 0.970309 | 0.861818 | 0.622222 |
-| Positional example | 0.970069 | 0.865051 | 0.622222 |
+## Exact result-to-command map
 
-All comparisons use the same 100 development architectures. Size control gives 180
-overlapping pairs at equal hidden width and min/max parameter ratio at least 0.90.
-Budget experiments use 10M/20M/30M/50M total parameters, k=1/3 and 200 fixed-seed
-trials, with uniform random selection as a baseline. Regret is best selected recorded
-perplexity minus the feasible optimum. The adjacent and excess scores coincide
-across all eight budget/k settings. All baselines and weaker outcomes are retained.
+These commands reproduce existing results; they do not introduce a new formula,
+coefficient grid or final-label evaluation. Reuse the generated files rather than
+rerunning one command for each row of the table.
 
-## Limitations and remaining work
+```powershell
+python -B reproduce.py --stage check --output outputs/check_run
+python -B reproduce.py --stage development --output outputs/dev_run
+python -B reproduce.py --stage final --output outputs/final_run
+python -B reproduce.py --stage plots --output outputs/figures_only
+```
 
-The refinement was motivated after inspecting earlier development outcomes; its
-small gains and near-score analyses are exploratory. Five-fold checks are development
-stability analyses, and do not independently establish the sparse corrections.
-Synthetic reorderings have no measured trained perplexities. Reduced effective
-penalty strength and clipping remain competing explanations for the improvement.
+| Report item | Stage | Output | Expected result |
+|---|---|---|---|
+| Controlled mathematical and numerical checks | check | Step logs and validation.json | 41 tests plus safe starter checks pass |
+| Development rho, tau-b, ties and size control | development | development/full_ranking.csv | 14 method rows; primary rho 0.9699249925, tau 0.8626262626 |
+| All predefined development coefficient choices | development | development/lambda_grid.csv, calibration.csv | 18 grid rows; primary lambda=0.5 |
+| Equal-strength and sparse-global ablations | development | development/strength_grid.csv, calibration.csv | Fixed target strengths; calibration tolerance 1e-12 |
+| Repeated-development stability | development | development/repeated_ranking.csv, stability_summary.json, split_assignments.json | The same 30 recorded splits; training-side coefficient selection only |
+| Development budget selection | development | development/full_budget_selection.csv, selected_sets.csv | 120 full-panel rows including random; 10M/k=1 primary PPL 37.6009628343 |
+| Frozen final metrics and budget selection | final | final/ranking.csv, final/budget_selection.csv | 12 ranking and 104 budget rows; primary rho 0.9658685869 |
+| Final primary changed-pair case | final | final/primary_changed_pairs.json | Exactly one harmful reversal, no corrections |
+| Development pair-change figure | plots | figures/pairwise_ranking_changes.png, .pdf, .svg | All-pair counts adjacent 3/3, excess 4/1; controlled counts 0/1, 1/1 |
+| Figure 3 calibration and stability | plots | figures/diagnostics/Figure3_no_grid_600dpi.png, .pdf, .svg | 30 development splits; fixed excess 9/19/2, train-selected excess 5/22/3 |
+| Tables 1-6 in report order | all | summary/report_tables/table_1.csv through table_6.csv | Same-lambda ablation, matched controls, stability, all budget baselines and verified checks |
+| Development/final comparison figure | plots | figures/development_final_changes.png, .pdf, .svg | Final counts adjacent 1/4, excess 0/1 |
 
-Remaining work includes a matched-strength ablation, predefined repeated development
-splits and final evaluation after the method is frozen. These are not claimed as
-completed milestone results. This submission does not access final labels.
+Approximate CPU times, excluding installation: checks 5–10 seconds; development
+20–40 seconds; saved-final replay 2–5 seconds; figures 10–25 seconds. The complete
+`--with-plots` run normally fits within roughly one to two minutes on the tested machine;
+the actual observed runtime is always recorded.
 
-## Data and references
+Plotting can also read a particular regenerated run instead of packaged tables:
 
-`course_starter/data/` includes 200 architecture specifications, the prescribed
-100-development/100-final split, resource records and only the 100 development
-validation labels. Memory, adaptive embeddings and `pre_lnorm=false` are preserved.
-Upstream training seeds and the exact training revision are unavailable.
-The course code is unchanged. Our safe checker skips only the final-label hash
-in the original checker and retains all other numerical and permitted data checks.
+```powershell
+python -B experiments/plot_results.py --results outputs/report_run --output outputs/replotted
+```
 
-- Zhu, Zhao and Lu. Neural Spectral Capacity: Measuring and Designing Architectures
-  from Network Specification Alone. https://arxiv.org/abs/2609.23087
-- Javaheripi et al. LiteTransformerSearch: Training-free Neural Architecture Search
-  for Efficient Language Models. NeurIPS 2022. https://arxiv.org/abs/2203.02094
-- Dai et al. Transformer-XL: Attentive Language Models beyond a Fixed-Length Context.
-  ACL 2019. https://aclanthology.org/P19-1285/
+Figure 3 can also be regenerated alone:
+
+```powershell
+python -B experiments/plot_diagnostics.py --output outputs/diagnostics_only
+```
+
+Its source tables are saved development calibration and repeated-split summaries;
+no predictive coefficient fitting or outcome-label access occurs during plotting.
+Times New Roman is used when installed; other systems may use Matplotlib's serif
+fallback with identical numerical data. All three report figures omit background grid lines. Figures 1-2 retain
+their original data, colors, bar hatching, labels and panel layout. Each figure is saved as 600-dpi PNG plus vector PDF and SVG. Captions,
+`plotted_data.csv` and `figure_provenance.json` retain the exact plotted counts,
+input checksums, font, library version and rendering time. Development figures are
+explicitly exploratory; the second figure also shows the frozen negative result.
+
+## Evaluation protocol
+
+The benchmark has 200 specifications with the prescribed 100-development/100-final split. Only development labels enter coefficient selection. The fixed grid is {0, 0.1, 0.25, 0.5, 1, 2}; maximum training Spearman is used, breaking exact ties toward the smaller coefficient.
+
+Metrics use negative perplexity as quality, 12-significant-digit score canonicalization, average-rank Spearman and Kendall tau-b with ties. Size-controlled pairs have identical hidden width and min(total)/max(total)>=0.90.
+
+Budgets are 10M, 20M, 30M and 50M total parameters, with k=1 and k=3. Each setting uses 200 selection/tie-breaking trials with seed 202627+budget+k. Uniform random selection is without replacement. Regret is best selected recorded perplexity minus the feasible optimum. Infeasible pools are reported explicitly.
+
+Repeated development splits are overlapping subsets of previously inspected development records, so they are descriptive stability checks rather than independent confirmation. Synthetic reorderings are controlled sensitivity tests and have no measured trained perplexities.
+
+## Main results
+
+| Method | Development rho | Development tau-b | Final rho | Final tau-b |
+|---|---:|---:|---:|---:|
+| Original NSC | 0.969745 | 0.861414 | 0.965941 | 0.843232 |
+| Adjacent penalty, lambda=0.1 | 0.969877 | 0.861414 | 0.965629 | 0.842020 |
+| Direct adjacent ablation, lambda=0.5 | 0.969205 | 0.859798 | 0.965293 | 0.840808 |
+| Primary excess penalty, lambda=0.5 | 0.969925 | 0.862626 | 0.965869 | 0.842828 |
+| Global CV2 penalty, lambda=1 | 0.970309 | 0.861818 | 0.965737 | 0.843232 |
+| Provided positional example | 0.970069 | 0.865051 | 0.968977 | 0.853333 |
+
+The primary method corrects four and harms one development pair. It corrects zero and harms one final pair. Size-controlled tau-b is unchanged from NSC on both splits.
+
+In development, 10M/k=1 improves selected perplexity from 39.541755 to 37.600963, matching the feasible optimum. The other seven full-panel budget outcomes are unchanged. On final, all eight budget outcomes match NSC, with no additional selection benefit.
+
+## Freeze and data integrity
+
+The original final evaluation occurred once, after the method/code and predictions were frozen on 2026-11-23. This repository preserves that chronology and its negative result. Packaging is not a new method freeze or a new evaluation.
+
+`provenance/frozen_before_final.zip` holds the historical source snapshot. The verifier reads archive members only to check digests; it neither extracts nor executes the archived final-evaluation program. The archive and active data directory contain no original final-label file.
+
+`results/final/recorded_outcomes.csv` is the saved record from the completed evaluation. It is used only to replay fixed final metrics. Development routines never read it. Historical receipt/journal paths document the original machine; execution does not depend on those paths.
+
+The final replay verifies all 18 historical frozen source/input hashes, chronology, all 1,200 frozen method scores, 12 ranking rows and 104 budget rows. Expanded scorer documentation is permitted only when the executable AST is unchanged; two dedicated tests confirm that changed constants, operators or branches are still rejected. It also exports the single harmful primary reversal as `final/primary_changed_pairs.json`, without refitting the method.
+
+The starter checker is invoked through a safe wrapper that skips only its attempt to hash the absent original final-label file. All other course checks are preserved.
+
+## Release scope
+
+This local upload candidate integrates the later report presentation: the direct
+lambda=0.5 ablation, the Params/FLOPs selection columns and Figure 3. Scoring
+formulas, chosen coefficients, course inputs, archived outcomes and the historical
+freeze evidence are unchanged. Table 1's development ablation is obtained from the
+original fixed grid; its final counterpart is an existing frozen prediction.
+The report table exporter checks that positional, adjacent lambda=0.1, global
+lambda=1 and direct adjacent lambda=0.5 have the same best-selected PPL as excess
+in every listed budget setting. Tables include all these baseline PPLs and regrets.
+
+Full run output folders, virtual environments, caches, report drafts and exploratory
+methods are excluded from the upload. The package contains compact reference
+tables and three figure PNGs; running the documented commands regenerates all figures and detailed traces.
+
+Report previews: [Figure 1](results/figures/figure_1.png), [Figure 2](results/figures/figure_2.png), [Figure 3](results/figures/figure_3.png).
+
+## Online submission
+
+Public repository: https://github.com/yhxx529478-creator/nsc-balance-aware
+
+This repository contains the final main-study code and reference results.
+Submit the public repository URL together with the exact final commit hash or
+the `final` tag to Canvas. The tag identifies the final report version; the
+commit hash is visible on the corresponding GitHub commit page. Grading uses
+that specific revision.
+
+Files listed in `provenance/package_manifest.json`, plus that manifest itself,
+form the reproducible submission. Virtual environments, generated output folders,
+caches, credentials and report drafts are excluded. No API credentials, model
+weights or external data downloads are required for core evaluation.
+
+## References
+
+- Zhu, Zhao and Lu. *Neural Spectral Capacity: Measuring and Designing Architectures from Network Specification Alone*. https://arxiv.org/abs/2609.23087
+- Javaheripi et al. *LiteTransformerSearch: Training-free Neural Architecture Search for Efficient Language Models*. NeurIPS 2022. https://arxiv.org/abs/2203.02094
+- Dai et al. *Transformer-XL: Attentive Language Models beyond a Fixed-Length Context*. ACL 2019. https://aclanthology.org/P19-1285/

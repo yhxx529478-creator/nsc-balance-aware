@@ -1,0 +1,1122 @@
+{
+  "adjacent_fixed": {
+    "spearman_rho": {
+      "values": {
+        "count": 30,
+        "mean": 0.96502688172043,
+        "median": 0.9647177419354839,
+        "minimum": 0.9471774193548387,
+        "maximum": 0.9850806451612903
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.00014784946236558275,
+        "median": 0.0,
+        "minimum": -0.0008064516129032695,
+        "maximum": 0.002016129032258007
+      },
+      "improved": 7,
+      "unchanged": 19,
+      "worsened": 4
+    },
+    "tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.865089605734767,
+        "median": 0.864516129032258,
+        "minimum": 0.8236559139784946,
+        "maximum": 0.9182795698924732
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.0005734767025089608,
+        "median": 0.0,
+        "minimum": -0.004301075268817289,
+        "maximum": 0.008602150537634468
+      },
+      "improved": 7,
+      "unchanged": 19,
+      "worsened": 4
+    },
+    "controlled_tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.6460994940258636,
+        "median": 0.6,
+        "minimum": 0.29411764705882354,
+        "maximum": 1.0
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "improved": 0,
+      "unchanged": 30,
+      "worsened": 0
+    },
+    "net_corrections": {
+      "count": 30,
+      "mean": 0.13333333333333333,
+      "median": 0.0,
+      "minimum": -1,
+      "maximum": 2
+    },
+    "changed_pairs": {
+      "count": 30,
+      "mean": 0.4,
+      "median": 0.0,
+      "minimum": 0,
+      "maximum": 2
+    },
+    "controlled_net_corrections": {
+      "count": 30,
+      "mean": 0,
+      "median": 0.0,
+      "minimum": 0,
+      "maximum": 0
+    }
+  },
+  "adjacent_matched": {
+    "spearman_rho": {
+      "values": {
+        "count": 30,
+        "mean": 0.9649462365591398,
+        "median": 0.9647177419354839,
+        "minimum": 0.9471774193548387,
+        "maximum": 0.9846774193548387
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 6.72043010752632e-05,
+        "median": 0.0,
+        "minimum": -0.0008064516129032695,
+        "maximum": 0.001612903225806428
+      },
+      "improved": 3,
+      "unchanged": 23,
+      "worsened": 4
+    },
+    "tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.8643727598566309,
+        "median": 0.8623655913978494,
+        "minimum": 0.8236559139784946,
+        "maximum": 0.9139784946236559
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": -0.000143369175627243,
+        "median": 0.0,
+        "minimum": -0.004301075268817289,
+        "maximum": 0.004301075268817178
+      },
+      "improved": 3,
+      "unchanged": 23,
+      "worsened": 4
+    },
+    "controlled_tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.6460994940258636,
+        "median": 0.6,
+        "minimum": 0.29411764705882354,
+        "maximum": 1.0
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "improved": 0,
+      "unchanged": 30,
+      "worsened": 0
+    },
+    "net_corrections": {
+      "count": 30,
+      "mean": -0.03333333333333333,
+      "median": 0.0,
+      "minimum": -1,
+      "maximum": 1
+    },
+    "changed_pairs": {
+      "count": 30,
+      "mean": 0.23333333333333334,
+      "median": 0.0,
+      "minimum": 0,
+      "maximum": 1
+    },
+    "controlled_net_corrections": {
+      "count": 30,
+      "mean": 0,
+      "median": 0.0,
+      "minimum": 0,
+      "maximum": 0
+    }
+  },
+  "adjacent_tuned": {
+    "spearman_rho": {
+      "values": {
+        "count": 30,
+        "mean": 0.963252688172043,
+        "median": 0.963508064516129,
+        "minimum": 0.9471774193548387,
+        "maximum": 0.9830645161290322
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": -0.0016263440860215103,
+        "median": 0.0,
+        "minimum": -0.011693548387096797,
+        "maximum": 0.0028225806451613877
+      },
+      "improved": 2,
+      "unchanged": 16,
+      "worsened": 12
+    },
+    "tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.861505376344086,
+        "median": 0.8623655913978494,
+        "minimum": 0.8236559139784946,
+        "maximum": 0.9139784946236559
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": -0.0030107526881720395,
+        "median": 0.0,
+        "minimum": -0.017204301075268824,
+        "maximum": 0.004301075268817289
+      },
+      "improved": 2,
+      "unchanged": 18,
+      "worsened": 10
+    },
+    "controlled_tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.6517022830497053,
+        "median": 0.6904761904761905,
+        "minimum": 0.29411764705882354,
+        "maximum": 1.0
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.005602789023841653,
+        "median": 0.0,
+        "minimum": -0.1538461538461538,
+        "maximum": 0.1333333333333333
+      },
+      "improved": 3,
+      "unchanged": 26,
+      "worsened": 1
+    },
+    "net_corrections": {
+      "count": 30,
+      "mean": -0.7,
+      "median": 0.0,
+      "minimum": -4,
+      "maximum": 1
+    },
+    "changed_pairs": {
+      "count": 30,
+      "mean": 1.9,
+      "median": 0.0,
+      "minimum": 0,
+      "maximum": 10
+    },
+    "controlled_net_corrections": {
+      "count": 30,
+      "mean": 0.06666666666666667,
+      "median": 0.0,
+      "minimum": -1,
+      "maximum": 1
+    }
+  },
+  "excess_fixed": {
+    "spearman_rho": {
+      "values": {
+        "count": 30,
+        "mean": 0.9650806451612903,
+        "median": 0.9643145161290323,
+        "minimum": 0.9471774193548387,
+        "maximum": 0.9850806451612903
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.00020161290322580813,
+        "median": 0.0,
+        "minimum": -0.00040322580645169026,
+        "maximum": 0.001612903225806428
+      },
+      "improved": 9,
+      "unchanged": 19,
+      "worsened": 2
+    },
+    "tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.8658064516129033,
+        "median": 0.8623655913978494,
+        "minimum": 0.8236559139784946,
+        "maximum": 0.9182795698924732
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.0012903225806451682,
+        "median": 0.0,
+        "minimum": -0.004301075268817178,
+        "maximum": 0.008602150537634468
+      },
+      "improved": 9,
+      "unchanged": 19,
+      "worsened": 2
+    },
+    "controlled_tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.648200943301226,
+        "median": 0.6333333333333333,
+        "minimum": 0.29411764705882354,
+        "maximum": 1.0
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.002101449275362316,
+        "median": 0.0,
+        "minimum": -0.1333333333333333,
+        "maximum": 0.09999999999999998
+      },
+      "improved": 4,
+      "unchanged": 23,
+      "worsened": 3
+    },
+    "net_corrections": {
+      "count": 30,
+      "mean": 0.3,
+      "median": 0.0,
+      "minimum": -1,
+      "maximum": 2
+    },
+    "changed_pairs": {
+      "count": 30,
+      "mean": 0.5,
+      "median": 0.0,
+      "minimum": 0,
+      "maximum": 3
+    },
+    "controlled_net_corrections": {
+      "count": 30,
+      "mean": 0.03333333333333333,
+      "median": 0.0,
+      "minimum": -1,
+      "maximum": 1
+    }
+  },
+  "excess_matched": {
+    "spearman_rho": {
+      "values": {
+        "count": 30,
+        "mean": 0.9650806451612903,
+        "median": 0.9643145161290323,
+        "minimum": 0.9471774193548387,
+        "maximum": 0.9850806451612903
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.00020161290322580813,
+        "median": 0.0,
+        "minimum": -0.00040322580645169026,
+        "maximum": 0.001612903225806428
+      },
+      "improved": 9,
+      "unchanged": 19,
+      "worsened": 2
+    },
+    "tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.8658064516129033,
+        "median": 0.8623655913978494,
+        "minimum": 0.8236559139784946,
+        "maximum": 0.9182795698924732
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.0012903225806451682,
+        "median": 0.0,
+        "minimum": -0.004301075268817178,
+        "maximum": 0.008602150537634468
+      },
+      "improved": 9,
+      "unchanged": 19,
+      "worsened": 2
+    },
+    "controlled_tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.648200943301226,
+        "median": 0.6333333333333333,
+        "minimum": 0.29411764705882354,
+        "maximum": 1.0
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.002101449275362316,
+        "median": 0.0,
+        "minimum": -0.1333333333333333,
+        "maximum": 0.09999999999999998
+      },
+      "improved": 4,
+      "unchanged": 23,
+      "worsened": 3
+    },
+    "net_corrections": {
+      "count": 30,
+      "mean": 0.3,
+      "median": 0.0,
+      "minimum": -1,
+      "maximum": 2
+    },
+    "changed_pairs": {
+      "count": 30,
+      "mean": 0.5,
+      "median": 0.0,
+      "minimum": 0,
+      "maximum": 3
+    },
+    "controlled_net_corrections": {
+      "count": 30,
+      "mean": 0.03333333333333333,
+      "median": 0.0,
+      "minimum": -1,
+      "maximum": 1
+    }
+  },
+  "excess_tuned": {
+    "spearman_rho": {
+      "values": {
+        "count": 30,
+        "mean": 0.9648924731182795,
+        "median": 0.9643145161290323,
+        "minimum": 0.9471774193548387,
+        "maximum": 0.9850806451612903
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 1.3440860215056342e-05,
+        "median": 0.0,
+        "minimum": -0.0028225806451612767,
+        "maximum": 0.001612903225806428
+      },
+      "improved": 5,
+      "unchanged": 22,
+      "worsened": 3
+    },
+    "tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.8649462365591398,
+        "median": 0.8623655913978494,
+        "minimum": 0.8236559139784946,
+        "maximum": 0.9182795698924732
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.00043010752688172525,
+        "median": 0.0,
+        "minimum": -0.004301075268817178,
+        "maximum": 0.004301075268817289
+      },
+      "improved": 5,
+      "unchanged": 23,
+      "worsened": 2
+    },
+    "controlled_tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.6415342766345593,
+        "median": 0.6333333333333333,
+        "minimum": 0.29411764705882354,
+        "maximum": 1.0
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": -0.004565217391304349,
+        "median": 0.0,
+        "minimum": -0.1333333333333333,
+        "maximum": 0.09523809523809523
+      },
+      "improved": 2,
+      "unchanged": 25,
+      "worsened": 3
+    },
+    "net_corrections": {
+      "count": 30,
+      "mean": 0.1,
+      "median": 0.0,
+      "minimum": -1,
+      "maximum": 1
+    },
+    "changed_pairs": {
+      "count": 30,
+      "mean": 0.43333333333333335,
+      "median": 0.0,
+      "minimum": 0,
+      "maximum": 4
+    },
+    "controlled_net_corrections": {
+      "count": 30,
+      "mean": -0.03333333333333333,
+      "median": 0.0,
+      "minimum": -1,
+      "maximum": 1
+    }
+  },
+  "global_cv2_matched": {
+    "spearman_rho": {
+      "values": {
+        "count": 30,
+        "mean": 0.9650403225806452,
+        "median": 0.9647177419354839,
+        "minimum": 0.9471774193548387,
+        "maximum": 0.9846774193548387
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.0001612903225806391,
+        "median": 0.0,
+        "minimum": -0.00040322580645169026,
+        "maximum": 0.001612903225806428
+      },
+      "improved": 4,
+      "unchanged": 25,
+      "worsened": 1
+    },
+    "tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.8649462365591398,
+        "median": 0.8623655913978494,
+        "minimum": 0.8236559139784946,
+        "maximum": 0.9139784946236559
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.00043010752688171783,
+        "median": 0.0,
+        "minimum": -0.004301075268817178,
+        "maximum": 0.004301075268817178
+      },
+      "improved": 4,
+      "unchanged": 25,
+      "worsened": 1
+    },
+    "controlled_tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.6460994940258636,
+        "median": 0.6,
+        "minimum": 0.29411764705882354,
+        "maximum": 1.0
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "improved": 0,
+      "unchanged": 30,
+      "worsened": 0
+    },
+    "net_corrections": {
+      "count": 30,
+      "mean": 0.1,
+      "median": 0.0,
+      "minimum": -1,
+      "maximum": 1
+    },
+    "changed_pairs": {
+      "count": 30,
+      "mean": 0.16666666666666666,
+      "median": 0.0,
+      "minimum": 0,
+      "maximum": 1
+    },
+    "controlled_net_corrections": {
+      "count": 30,
+      "mean": 0,
+      "median": 0.0,
+      "minimum": 0,
+      "maximum": 0
+    }
+  },
+  "global_cv2_tuned": {
+    "spearman_rho": {
+      "values": {
+        "count": 30,
+        "mean": 0.9640456989247312,
+        "median": 0.9637096774193549,
+        "minimum": 0.9471774193548387,
+        "maximum": 0.980241935483871
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": -0.0008333333333333304,
+        "median": 0.0,
+        "minimum": -0.008064516129032251,
+        "maximum": 0.003629032258064435
+      },
+      "improved": 8,
+      "unchanged": 10,
+      "worsened": 12
+    },
+    "tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.8625089605734767,
+        "median": 0.8623655913978494,
+        "minimum": 0.8279569892473119,
+        "maximum": 0.9053763440860215
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": -0.0020071684587813572,
+        "median": 0.0,
+        "minimum": -0.021505376344086002,
+        "maximum": 0.004301075268817289
+      },
+      "improved": 7,
+      "unchanged": 11,
+      "worsened": 12
+    },
+    "controlled_tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.64239579032216,
+        "median": 0.6,
+        "minimum": 0.29411764705882354,
+        "maximum": 1.0
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": -0.0037037037037037017,
+        "median": 0.0,
+        "minimum": -0.11111111111111105,
+        "maximum": 0.0
+      },
+      "improved": 0,
+      "unchanged": 29,
+      "worsened": 1
+    },
+    "net_corrections": {
+      "count": 30,
+      "mean": -0.4666666666666667,
+      "median": 0.0,
+      "minimum": -5,
+      "maximum": 1
+    },
+    "changed_pairs": {
+      "count": 30,
+      "mean": 1.6666666666666667,
+      "median": 1.0,
+      "minimum": 0,
+      "maximum": 11
+    },
+    "controlled_net_corrections": {
+      "count": 30,
+      "mean": -0.03333333333333333,
+      "median": 0.0,
+      "minimum": -1,
+      "maximum": 0
+    }
+  },
+  "global_fixed": {
+    "spearman_rho": {
+      "values": {
+        "count": 30,
+        "mean": 0.9647983870967742,
+        "median": 0.9643145161290323,
+        "minimum": 0.9463709677419355,
+        "maximum": 0.980241935483871
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": -8.064516129031954e-05,
+        "median": -0.0006048387096773689,
+        "minimum": -0.008064516129032251,
+        "maximum": 0.0092741935483871
+      },
+      "improved": 13,
+      "unchanged": 1,
+      "worsened": 16
+    },
+    "tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.8635125448028674,
+        "median": 0.8623655913978494,
+        "minimum": 0.8236559139784946,
+        "maximum": 0.9053763440860215
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": -0.001003584229390675,
+        "median": -0.002150537634408589,
+        "minimum": -0.017204301075268824,
+        "maximum": 0.017204301075268824
+      },
+      "improved": 11,
+      "unchanged": 4,
+      "worsened": 15
+    },
+    "controlled_tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.6573640578223967,
+        "median": 0.6571428571428571,
+        "minimum": 0.3333333333333333,
+        "maximum": 1.0
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.011264563796533103,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.1333333333333333
+      },
+      "improved": 3,
+      "unchanged": 27,
+      "worsened": 0
+    },
+    "net_corrections": {
+      "count": 30,
+      "mean": -0.23333333333333334,
+      "median": -0.5,
+      "minimum": -4,
+      "maximum": 4
+    },
+    "changed_pairs": {
+      "count": 30,
+      "mean": 2.433333333333333,
+      "median": 2.0,
+      "minimum": 0,
+      "maximum": 7
+    },
+    "controlled_net_corrections": {
+      "count": 30,
+      "mean": 0.1,
+      "median": 0.0,
+      "minimum": 0,
+      "maximum": 1
+    }
+  },
+  "original_nsc": {
+    "spearman_rho": {
+      "values": {
+        "count": 30,
+        "mean": 0.9648790322580645,
+        "median": 0.9643145161290323,
+        "minimum": 0.9475806451612904,
+        "maximum": 0.9846774193548387
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "improved": 0,
+      "unchanged": 30,
+      "worsened": 0
+    },
+    "tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.864516129032258,
+        "median": 0.8623655913978494,
+        "minimum": 0.8236559139784946,
+        "maximum": 0.9139784946236559
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "improved": 0,
+      "unchanged": 30,
+      "worsened": 0
+    },
+    "controlled_tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.6460994940258636,
+        "median": 0.6,
+        "minimum": 0.29411764705882354,
+        "maximum": 1.0
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "improved": 0,
+      "unchanged": 30,
+      "worsened": 0
+    },
+    "net_corrections": {
+      "count": 30,
+      "mean": 0,
+      "median": 0.0,
+      "minimum": 0,
+      "maximum": 0
+    },
+    "changed_pairs": {
+      "count": 30,
+      "mean": 0,
+      "median": 0.0,
+      "minimum": 0,
+      "maximum": 0
+    },
+    "controlled_net_corrections": {
+      "count": 30,
+      "mean": 0,
+      "median": 0.0,
+      "minimum": 0,
+      "maximum": 0
+    }
+  },
+  "position_example": {
+    "spearman_rho": {
+      "values": {
+        "count": 30,
+        "mean": 0.9653091397849463,
+        "median": 0.9657258064516129,
+        "minimum": 0.9407258064516129,
+        "maximum": 0.9826612903225806
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.00043010752688171414,
+        "median": 0.001612903225806428,
+        "minimum": -0.01895161290322578,
+        "maximum": 0.016129032258064613
+      },
+      "improved": 17,
+      "unchanged": 0,
+      "worsened": 13
+    },
+    "tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.8678136200716846,
+        "median": 0.8666666666666667,
+        "minimum": 0.8193548387096774,
+        "maximum": 0.9096774193548387
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.003297491039426518,
+        "median": 0.004301075268817178,
+        "minimum": -0.03870967741935483,
+        "maximum": 0.03870967741935483
+      },
+      "improved": 20,
+      "unchanged": 1,
+      "worsened": 9
+    },
+    "controlled_tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.6348570550212763,
+        "median": 0.6235294117647059,
+        "minimum": 0.3333333333333333,
+        "maximum": 0.8947368421052632
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": -0.011242439004587348,
+        "median": 0.0,
+        "minimum": -0.20000000000000007,
+        "maximum": 0.1333333333333333
+      },
+      "improved": 6,
+      "unchanged": 17,
+      "worsened": 7
+    },
+    "net_corrections": {
+      "count": 30,
+      "mean": 0.7666666666666667,
+      "median": 1.0,
+      "minimum": -9,
+      "maximum": 9
+    },
+    "changed_pairs": {
+      "count": 30,
+      "mean": 10.7,
+      "median": 10.0,
+      "minimum": 6,
+      "maximum": 19
+    },
+    "controlled_net_corrections": {
+      "count": 30,
+      "mean": -0.03333333333333333,
+      "median": 0.0,
+      "minimum": -1,
+      "maximum": 1
+    }
+  },
+  "reference_flops": {
+    "spearman_rho": {
+      "values": {
+        "count": 30,
+        "mean": 0.9622375356467195,
+        "median": 0.9627016129032258,
+        "minimum": 0.9365863541901132,
+        "maximum": 0.9846774193548387
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": -0.0026414966113449513,
+        "median": -0.002620967741935487,
+        "minimum": -0.014623323229241647,
+        "maximum": 0.006048387096774244
+      },
+      "improved": 7,
+      "unchanged": 2,
+      "worsened": 21
+    },
+    "tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.8599876086587099,
+        "median": 0.853763440860215,
+        "minimum": 0.8051673125422465,
+        "maximum": 0.9182795698924732
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": -0.0045285203735481805,
+        "median": -0.004301075268817234,
+        "minimum": -0.027090751973882554,
+        "maximum": 0.02580645161290329
+      },
+      "improved": 7,
+      "unchanged": 3,
+      "worsened": 20
+    },
+    "controlled_tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.6460994940258636,
+        "median": 0.6,
+        "minimum": 0.29411764705882354,
+        "maximum": 1.0
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "improved": 0,
+      "unchanged": 30,
+      "worsened": 0
+    },
+    "net_corrections": {
+      "count": 30,
+      "mean": -1.0333333333333334,
+      "median": -1.0,
+      "minimum": -6,
+      "maximum": 6
+    },
+    "changed_pairs": {
+      "count": 30,
+      "mean": 3.5,
+      "median": 3.0,
+      "minimum": 0,
+      "maximum": 11
+    },
+    "controlled_net_corrections": {
+      "count": 30,
+      "mean": 0,
+      "median": 0.0,
+      "minimum": 0,
+      "maximum": 0
+    }
+  },
+  "reported_parameters": {
+    "spearman_rho": {
+      "values": {
+        "count": 30,
+        "mean": 0.687513440860215,
+        "median": 0.6852822580645161,
+        "minimum": 0.5258064516129032,
+        "maximum": 0.8810483870967742
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": -0.27736559139784944,
+        "median": -0.2820564516129032,
+        "minimum": -0.4229838709677419,
+        "maximum": -0.06653225806451613
+      },
+      "improved": 0,
+      "unchanged": 0,
+      "worsened": 30
+    },
+    "tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.5412186379928315,
+        "median": 0.5483870967741935,
+        "minimum": 0.4021505376344086,
+        "maximum": 0.7333333333333333
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": -0.3232974910394265,
+        "median": -0.3096774193548387,
+        "minimum": -0.4387096774193548,
+        "maximum": -0.09892473118279577
+      },
+      "improved": 0,
+      "unchanged": 0,
+      "worsened": 30
+    },
+    "controlled_tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.11355570828716609,
+        "median": 0.12142857142857143,
+        "minimum": -0.3333333333333333,
+        "maximum": 0.7333333333333333
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": -0.5325437857386975,
+        "median": -0.5523809523809523,
+        "minimum": -1.3333333333333333,
+        "maximum": 0.1538461538461538
+      },
+      "improved": 2,
+      "unchanged": 2,
+      "worsened": 26
+    },
+    "net_corrections": {
+      "count": 30,
+      "mean": -75.16666666666667,
+      "median": -72.0,
+      "minimum": -102,
+      "maximum": -23
+    },
+    "changed_pairs": {
+      "count": 30,
+      "mean": 111.23333333333333,
+      "median": 113.0,
+      "minimum": 79,
+      "maximum": 142
+    },
+    "controlled_net_corrections": {
+      "count": 30,
+      "mean": -4.4,
+      "median": -5.0,
+      "minimum": -10,
+      "maximum": 1
+    }
+  },
+  "sparse_global_matched": {
+    "spearman_rho": {
+      "values": {
+        "count": 30,
+        "mean": 0.9650537634408602,
+        "median": 0.9647177419354839,
+        "minimum": 0.9471774193548387,
+        "maximum": 0.9846774193548387
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.00017473118279568803,
+        "median": 0.0,
+        "minimum": -0.0008064516129032695,
+        "maximum": 0.001612903225806428
+      },
+      "improved": 7,
+      "unchanged": 19,
+      "worsened": 4
+    },
+    "tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.8649462365591398,
+        "median": 0.8623655913978494,
+        "minimum": 0.8236559139784946,
+        "maximum": 0.9139784946236559
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.00043010752688171414,
+        "median": 0.0,
+        "minimum": -0.004301075268817289,
+        "maximum": 0.004301075268817178
+      },
+      "improved": 7,
+      "unchanged": 19,
+      "worsened": 4
+    },
+    "controlled_tau_b": {
+      "values": {
+        "count": 30,
+        "mean": 0.6460994940258636,
+        "median": 0.6,
+        "minimum": 0.29411764705882354,
+        "maximum": 1.0
+      },
+      "paired_delta": {
+        "count": 30,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "improved": 0,
+      "unchanged": 30,
+      "worsened": 0
+    },
+    "net_corrections": {
+      "count": 30,
+      "mean": 0.1,
+      "median": 0.0,
+      "minimum": -1,
+      "maximum": 1
+    },
+    "changed_pairs": {
+      "count": 30,
+      "mean": 0.36666666666666664,
+      "median": 0.0,
+      "minimum": 0,
+      "maximum": 1
+    },
+    "controlled_net_corrections": {
+      "count": 30,
+      "mean": 0,
+      "median": 0.0,
+      "minimum": 0,
+      "maximum": 0
+    }
+  }
+}

@@ -4,7 +4,7 @@ from numbers import Real
 
 from nsc import layer_capacities, original_nsc
 
-# Selected on the development grid; fixed during evaluation.
+
 SELECTED_LAMBDA = 0.1
 
 
@@ -19,7 +19,14 @@ def _coefficient(value):
 
 
 def capacity_statistics(values):
-    """Normalize by the maximum to avoid overflow and an underflowed mean."""
+    """Return total/mean capacity, adjacent mismatch and population CV-squared.
+    
+    values must be a nonempty sequence of finite nonnegative capacities.
+    The returned total and mean retain capacity units; both imbalance terms
+    are dimensionless. A single layer has zero adjacent mismatch, and an
+    all-zero sequence has zero imbalance. Invalid or overflowing totals raise
+    ValueError. Common maximum scaling prevents avoidable numerical overflow.
+    """
     values = list(values)
     if not values:
         raise ValueError('At least one layer is required')
@@ -38,6 +45,7 @@ def capacity_statistics(values):
     maximum = max(values)
     if maximum == 0:
         return dict(total=0.0, mean=0.0, adjacent=0.0, global_cv2=0.0)
+    # A common scale cancels in both dimensionless imbalance terms.
     scaled = [v / maximum for v in values]
     mean = math.fsum(scaled) / length
     adjacent = (math.fsum(((b - a) / mean) ** 2
@@ -49,7 +57,12 @@ def capacity_statistics(values):
 
 
 def penalized_capacity(values, coefficient, mechanism='adjacent'):
-    """Apply the adjacent or global penalty to layer capacities."""
+    """Apply an adjacent or global penalty to a capacity sequence.
+    
+    coefficient is finite and nonnegative; mechanism selects adjacent
+    mismatch or population CV-squared. Returns total/(1+coefficient*D).
+    Zero coefficient or zero mismatch preserves the unpenalized total.
+    """
     coefficient = _coefficient(coefficient)
     if mechanism not in ('adjacent', 'global_cv2'):
         raise ValueError('Unknown imbalance mechanism')
@@ -60,7 +73,7 @@ def penalized_capacity(values, coefficient, mechanism='adjacent'):
     denominator = 1 + coefficient * mismatch
     if math.isfinite(denominator):
         return total / denominator
-    # Avoid overflow in lambda*D.
+
     return (total / coefficient) / (mismatch + 1 / coefficient)
 
 

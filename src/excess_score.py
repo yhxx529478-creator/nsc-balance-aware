@@ -4,7 +4,7 @@ from numbers import Real
 
 from nsc import layer_capacities, original_nsc
 
-# Selected on the development grid; fixed during evaluation.
+
 SELECTED_LAMBDA = 0.5
 
 
@@ -19,7 +19,14 @@ def _coefficient(value):
 
 
 def capacity_statistics(values):
-    """Normalize by the maximum to avoid overflow and an underflowed mean."""
+    """Return total/mean capacity, adjacent mismatch and population CV-squared.
+    
+    values must be a nonempty sequence of finite nonnegative capacities.
+    The returned total and mean retain capacity units; both imbalance terms
+    are dimensionless. A single layer has zero adjacent mismatch, and an
+    all-zero sequence has zero imbalance. Invalid or overflowing totals raise
+    ValueError. Common maximum scaling prevents avoidable numerical overflow.
+    """
     values = list(values)
     if not values:
         raise ValueError('At least one layer is required')
@@ -38,6 +45,7 @@ def capacity_statistics(values):
     maximum = max(values)
     if maximum == 0:
         return dict(total=0.0, mean=0.0, adjacent=0.0, global_cv2=0.0)
+    # A common scale cancels in both dimensionless imbalance terms.
     scaled = [v / maximum for v in values]
     mean = math.fsum(scaled) / length
     adjacent = (math.fsum(((b - a) / mean) ** 2
@@ -49,7 +57,12 @@ def capacity_statistics(values):
 
 
 def penalized_capacity(values, coefficient, mechanism='adjacent'):
-    """Apply the adjacent or global penalty to layer capacities."""
+    """Apply an adjacent or global penalty to a capacity sequence.
+    
+    coefficient is finite and nonnegative; mechanism selects adjacent
+    mismatch or population CV-squared. Returns total/(1+coefficient*D).
+    Zero coefficient or zero mismatch preserves the unpenalized total.
+    """
     coefficient = _coefficient(coefficient)
     if mechanism not in ('adjacent', 'global_cv2'):
         raise ValueError('Unknown imbalance mechanism')
@@ -60,7 +73,8 @@ def penalized_capacity(values, coefficient, mechanism='adjacent'):
     denominator = 1 + coefficient * mismatch
     if math.isfinite(denominator):
         return total / denominator
-    # Avoid overflow in lambda*D.
+
+    # Staged division is algebraically equivalent when lambda*D overflows.
     return (total / coefficient) / (mismatch + 1 / coefficient)
 
 
@@ -80,19 +94,29 @@ def global_score(config, coefficient):
     return penalized_capacity(layer_capacities(config), coefficient, 'global_cv2')
 
 
-
 def excess_statistics(values):
-    """E[D_adj] = 2L/(L-1)*CV^2; excess is exactly zero for L <= 2."""
+    """Return adjacent mismatch above its exact random-permutation expectation.
+    
+    The reference is 2L/(L-1)*CV2 for L>1. Excess is clipped at zero and is
+    exactly zero for L<=2. The expectation is an identity; treating its
+    positive excess as a performance penalty is an empirical hypothesis.
+    """
     values = list(values)
     stats = capacity_statistics(values)
     length = len(values)
     reference = 2 * length / (length - 1) * stats['global_cv2'] if length > 1 else 0.0
+    # For L<=2, reordering cannot change squared adjacent mismatch.
     excess = max(0.0, stats['adjacent'] - reference) if length > 2 else 0.0
     return dict(**stats, random_order_reference=reference, excess=excess)
 
 
 def excess_capacity(values, coefficient):
-    """Penalize adjacent mismatch above its random-order expectation."""
+    """Return total capacity discounted by permutation-referenced excess.
+    
+    values follows capacity_statistics; coefficient is finite and
+    nonnegative. Zero coefficient, zero total or zero excess preserves the
+    total exactly. Staged division handles an overflowing product.
+    """
     coefficient = _coefficient(coefficient)
     stats = excess_statistics(values)
     total, mismatch = stats['total'], stats['excess']
@@ -101,6 +125,7 @@ def excess_capacity(values, coefficient):
     denominator = 1 + coefficient * mismatch
     if math.isfinite(denominator):
         return total / denominator
+    # Staged division is algebraically equivalent when lambda*D overflows.
     return (total / coefficient) / (mismatch + 1 / coefficient)
 
 
@@ -113,10 +138,18 @@ def excess_score(config, coefficient):
 
 
 def score(config):
-    """Return the official student score at the fixed development coefficient."""
+    """Return the primary architecture-only score at fixed lambda=0.5.
+    
+    config follows the course schema, including scalar or per-layer head
+    counts and FFN widths. No architecture ID, label or trained weight is used.
+    """
     return excess_score(config, SELECTED_LAMBDA)
 
 
 def ablation(config):
-    """Remove the permutation reference at the same lambda."""
+    """Use ordinary adjacent mismatch at the primary coefficient lambda=0.5.
+    
+    This removes only the permutation reference; separate global-CV2
+    controls are evaluated by the experiment pipeline.
+    """
     return adjacent_score(config, SELECTED_LAMBDA)

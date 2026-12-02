@@ -1,0 +1,59 @@
+{
+  "total_pairs": 4950,
+  "covered_pairs": 4667,
+  "inclusions": {
+    "count": 4950,
+    "mean": 2.8181818181818183,
+    "median": 3.0,
+    "minimum": 0,
+    "maximum": 11
+  },
+  "previously_changed_pairs": [
+    {
+      "id_a": "config_16_j3",
+      "id_b": "config_16_j2",
+      "test_inclusions": 4,
+      "size_controlled": false,
+      "excess_changed": 1,
+      "excess_corrected": 1,
+      "excess_damaged": 0
+    },
+    {
+      "id_a": "config_19_j5",
+      "id_b": "config_18_j4",
+      "test_inclusions": 2,
+      "size_controlled": false,
+      "excess_changed": 1,
+      "excess_corrected": 1,
+      "excess_damaged": 0
+    },
+    {
+      "id_a": "config_19_j6",
+      "id_b": "config_11_j1",
+      "test_inclusions": 3,
+      "size_controlled": true,
+      "excess_changed": 1,
+      "excess_corrected": 0,
+      "excess_damaged": 1
+    },
+    {
+      "id_a": "config_8_j4",
+      "id_b": "config_11_j7",
+      "test_inclusions": 2,
+      "size_controlled": false,
+      "excess_changed": 1,
+      "excess_corrected": 1,
+      "excess_damaged": 0
+    },
+    {
+      "id_a": "config_9_j5",
+      "id_b": "config_2_j8",
+      "test_inclusions": 4,
+      "size_controlled": true,
+      "excess_changed": 1,
+      "excess_corrected": 1,
+      "excess_damaged": 0
+    }
+  ],
+  "covered_changed_pairs": 5
+}

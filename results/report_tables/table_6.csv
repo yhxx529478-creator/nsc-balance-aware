@@ -1,0 +1,8 @@
+check,result
+Method/evaluator tests,39 passed
+Source-integrity tests,2 passed
+Frozen source/input hashes,18/18 verified
+Frozen method scores,1200/1200 replayed
+Ranking rows,12/12 reproduced
+Budget-selection rows,104/104 reproduced
+Final-label access,1 historical; 0 during replay

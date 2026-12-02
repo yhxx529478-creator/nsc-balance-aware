@@ -1,0 +1,8 @@
+{
+  "status": "frozen",
+  "frozen_at_utc": "2026-11-23T13:57:20.186486+00:00",
+  "manifest_sha256": "28abb1b0feb81ed37b45a3e00bbcc382ae231a3b55071acddf9781d37b094ffd",
+  "files": 18,
+  "primary_method": "excess_fixed",
+  "primary_coefficient": 0.5
+}

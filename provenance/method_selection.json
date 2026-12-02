@@ -1,0 +1,11 @@
+{
+  "primary_method": "permutation-referenced excess adjacent-layer penalty",
+  "lambda": 0.5,
+  "original_selection": "development grid; frozen before original final access on 2026-11-23",
+  "packaging_date_local": "2026-11-25",
+  "decision": "Retain original primary method; do not promote post-final exploratory candidates",
+  "local_normalization": "not adopted; original exploratory records retained outside this package",
+  "scope": "main development study and saved frozen final replay",
+  "github_upload": false,
+  "report_document_modified": false
+}

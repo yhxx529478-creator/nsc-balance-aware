@@ -1,0 +1,95 @@
+{
+  "stage": "development-completion",
+  "status": "specified-before-new-evaluation",
+  "date_local": "2026-11-23",
+  "data": "Only prescribed 100 development IDs and development_labels.json; final-label open blocked",
+  "primary_method": "Existing excess penalty lambda=0.5, unchanged; no new primary formula selected",
+  "grid": [
+    0,
+    0.1,
+    0.25,
+    0.5,
+    1,
+    2
+  ],
+  "selection": "Max train Spearman against negative validation PPL; exact ties choose smaller lambda",
+  "matched_strength": {
+    "targets": [
+      0,
+      0.0025,
+      0.005,
+      0.01,
+      0.02
+    ],
+    "anchor": "Mean training fractional discount of excess lambda=0.5, architecture-only",
+    "mechanisms": [
+      "adjacent",
+      "global_cv2",
+      "excess",
+      "sparse_global"
+    ],
+    "solver": "Monotone bisection, absolute mean-discount tolerance 1e-12; reject unattainable targets",
+    "sparsity": "Sparse-global threshold is midpoint between training CV2 order statistics to match count of strictly positive excess penalties; boundary ties reported; test threshold unchanged",
+    "interpretation": "Matching means does not match per-architecture discount distribution; sparse control cannot uniquely identify adjacency effects"
+  },
+  "repeated_splits": {
+    "seeds": [
+      2026112300,
+      2026112301,
+      2026112302,
+      2026112303,
+      2026112304,
+      2026112305,
+      2026112306,
+      2026112307,
+      2026112308,
+      2026112309,
+      2026112310,
+      2026112311,
+      2026112312,
+      2026112313,
+      2026112314,
+      2026112315,
+      2026112316,
+      2026112317,
+      2026112318,
+      2026112319,
+      2026112320,
+      2026112321,
+      2026112322,
+      2026112323,
+      2026112324,
+      2026112325,
+      2026112326,
+      2026112327,
+      2026112328,
+      2026112329
+    ],
+    "stratify": "Hidden width",
+    "test_fraction": 0.3,
+    "rounding": "Per width floor(0.3*n+0.5), clamped to [1,n-1]",
+    "selection_scope": "Train labels only; architecture calibration and thresholds also fit on train only",
+    "report": "Separate test metrics per split, paired deltas, win/tie/loss counts, all-pair inclusion coverage; no pooling scores from different fits",
+    "interpretation": "Overlapping splits of already inspected development data; stability only, no independent confirmation or confidence intervals"
+  },
+  "evaluation": {
+    "score_precision": "12 significant digits via original evaluator",
+    "size_control": "same hidden width and min(total)/max(total)>=0.90",
+    "budgets": [
+      10000000,
+      20000000,
+      30000000,
+      50000000
+    ],
+    "k": [
+      1,
+      3
+    ],
+    "trials": 200,
+    "selection_seed": "202627+budget+k, identical across comparators",
+    "random": "Uniform distinct feasible architectures without replacement",
+    "budget_comparison": "Same full development pool or same held-out subset; report oracle, mean best PPL, regret, SD, chosen sets and frequency of set changes versus NSC; infeasible settings explicitly skipped"
+  },
+  "final_evaluation": "Excluded. Review development report and explicitly freeze method before one final evaluation.",
+  "preservation": "No edits to original course starter or milestone submission; no GitHub push or tag movement"
+}

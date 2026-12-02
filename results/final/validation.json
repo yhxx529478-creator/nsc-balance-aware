@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "split": "final",
+  "label_field": "test_ppl",
+  "architectures": 100,
+  "methods": [
+    "original_nsc",
+    "position_example",
+    "reported_parameters",
+    "reference_flops",
+    "adjacent_fixed",
+    "excess_fixed",
+    "global_fixed",
+    "uncentered_at_primary",
+    "global_at_primary",
+    "adjacent_matched",
+    "global_cv2_matched",
+    "sparse_global_matched"
+  ],
+  "primary": "excess_fixed",
+  "fixed_primary_lambda": 0.5,
+  "predictions_locked_at": "2026-11-23T13:58:18.332017+00:00",
+  "predictions_sha256": "654a12153df3d0a27d26ef1ba3b8b9139e605ef2f1fb3b26cdecce3e39c4a3e4",
+  "final_label_open_count": 1,
+  "final_label_sha256_after_freeze": "9e849ec8ba53f5ca8d40f54cc05d79beec332250d0c3c419e2c6470b39853565",
+  "final_manifest_sha256": "28abb1b0feb81ed37b45a3e00bbcc382ae231a3b55071acddf9781d37b094ffd",
+  "development_reference_checks": null,
+  "evaluated_source_hashes": {
+    "run_final.py": "b538cf8773090fd2d89b7be3a75d8d6f7837bfd575fc4fb700c48feda4fbad0c",
+    "metrics.py": "0df10cd6ce325e5c65d3d1a12d39b1b3010354e526aa9274a06d267874b48305",
+    "student_score.py": "bd66ebd7b414bf24ef79e4f597173ec0f7b27727ef7df23b531643665babd592",
+    "report.py": "b4a5e397c18ee5d250917c4565ce2473cf85655ddcebd38559cafab84b755227",
+    "test_gate.py": "acfd5c4154160927d63d28f1d2246ccd15c1ea324d84b44ba8b4043f0e71a537",
+    "protocol.json": "ee529d95978df0173a89f020b4424de1da098a39f16db62e4456eba34b9387a3",
+    "course_starter/nsc.py": "1f9785f5f0a29a9d5d99ddfa41367a47248e067128c34a6eb4c56d091400d88a",
+    "course_starter/evaluate.py": "69540fad7a2e306a35c2997a1c42183e61cf045383cd5b60c031d12a3bf61c32",
+    "src/excess_score.py": "6a537aa2e1620ed829bf6aab26fc7211ff2d41c3bfadc613346c99f382f33f2b"
+  },
+  "completed_at": "2026-11-23T13:58:19.626043+00:00",
+  "elapsed_seconds": 1.6297520000953227,
+  "python": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]"
+}

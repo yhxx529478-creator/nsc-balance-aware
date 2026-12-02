@@ -1,0 +1,64 @@
+{
+  "status": "fixed_protocol_before_final_outcomes",
+  "primary_method": "excess_fixed",
+  "formula": "S0/(1+0.5*max(0,D_adj-2L/(L-1)*CV2)); zero excess for L<=2",
+  "coefficients": {
+    "adjacent": 0.1,
+    "primary_excess": 0.5,
+    "global_cv2": 1
+  },
+  "development_calibrated": {
+    "adjacent": {
+      "coefficient": 0.05631468525098171,
+      "threshold": 0.0
+    },
+    "global_cv2": {
+      "coefficient": 0.1361733914236538,
+      "threshold": 0.0
+    },
+    "excess": {
+      "coefficient": 0.5,
+      "threshold": 0.0
+    },
+    "sparse_global": {
+      "coefficient": 0.4247995598707348,
+      "threshold": 0.036495942140354024
+    }
+  },
+  "methods": [
+    "original_nsc",
+    "position_example",
+    "reported_parameters",
+    "reference_flops",
+    "adjacent_fixed",
+    "excess_fixed",
+    "global_fixed",
+    "uncentered_at_primary",
+    "global_at_primary",
+    "adjacent_matched",
+    "global_cv2_matched",
+    "sparse_global_matched"
+  ],
+  "split": "prescribed 100 final IDs",
+  "label": "test_ppl",
+  "score_precision": "12 significant digits",
+  "size_control": "same hidden width and min(total)/max(total)>=0.90",
+  "budgets": [
+    10000000,
+    20000000,
+    30000000,
+    50000000
+  ],
+  "k": [
+    1,
+    3
+  ],
+  "trials": 200,
+  "selection_seed": "202627+budget+k",
+  "random": "Uniform without replacement",
+  "retuning": "No tuning, threshold refitting, target selection or formula modification after final access",
+  "primary_decision": "Keep the existing excess lambda=0.5 despite tiny development improvements and competitive baselines",
+  "secondary_controls": "Exploratory controls designed with development results; coefficients and thresholds remain fixed on final",
+  "final_access": "One source-file open after source manifest and prediction hashes are recorded"
+}
+

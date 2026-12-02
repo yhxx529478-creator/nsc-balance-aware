@@ -1,0 +1,5 @@
+method,better,same,worse,mean_delta_rho
+excess_fixed,9,19,2,0.00020161290322580813
+excess_tuned,5,22,3,1.3440860215056342e-05
+adjacent_tuned,2,16,12,-0.0016263440860215103
+global_cv2_tuned,8,10,12,-0.0008333333333333304

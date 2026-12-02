@@ -1,0 +1,13 @@
+{
+  "status": "completed",
+  "started_at": "2026-11-23T13:58:18.334108+00:00",
+  "freeze_manifest_sha256": "28abb1b0feb81ed37b45a3e00bbcc382ae231a3b55071acddf9781d37b094ffd",
+  "predictions_sha256": "654a12153df3d0a27d26ef1ba3b8b9139e605ef2f1fb3b26cdecce3e39c4a3e4",
+  "predictions_locked_at": "2026-11-23T13:58:18.332017+00:00",
+  "label_source": "C:\\Users\\Surface\\Desktop\\nsc-starter\\nsc-starter\\data\\final_labels.json",
+  "output": "C:\\Users\\Surface\\Desktop\\nsc-starter\\project\\final_evaluation\\results_20261123",
+  "completed_at": "2026-11-23T13:58:19.633343+00:00",
+  "final_label_open_count": 1,
+  "label_sha256_after_freeze": "9e849ec8ba53f5ca8d40f54cc05d79beec332250d0c3c419e2c6470b39853565",
+  "validation_sha256": "d27da2ff7c07a2339c51d6c61ce32a08469c1abe62fd7fd9f7d6dabb9acc09f4"
+}
